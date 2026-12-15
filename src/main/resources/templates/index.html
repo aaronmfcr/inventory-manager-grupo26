@@ -44,8 +44,54 @@
                             </div>
                         </a>
                     </div>
+
+                    <!-- Investigación: gráficos con Chart.js alimentados por la API REST (/api/estadisticas) -->
+                    <section class="im-graficos" id="graficos"
+                             th:data-ingresos="#{grafico.ingresos}"
+                             th:data-unidades="#{grafico.unidades}"
+                             th:data-stock="#{grafico.stock}"
+                             th:data-en-stock="#{estado.EN_STOCK}"
+                             th:data-stock-bajo="#{estado.STOCK_BAJO}"
+                             th:data-sin-stock="#{estado.SIN_STOCK}"
+                             th:data-sin-datos="#{grafico.sinDatos}"
+                             th:data-idioma="${#locale.language}">
+                        <h2 class="im-graficos-titulo">[[#{grafico.titulo}]]</h2>
+                        <div class="im-graficos-grid">
+                            <div class="im-grafico im-grafico-ancho">
+                                <div class="im-grafico-head">
+                                    <span class="im-card-title">[[#{grafico.ventasMensuales}]]</span>
+                                    <i class="fa-solid fa-chart-line im-card-icon"></i>
+                                </div>
+                                <div class="im-grafico-lienzo"><canvas id="graficoVentas"></canvas></div>
+                            </div>
+                            <div class="im-grafico">
+                                <div class="im-grafico-head">
+                                    <span class="im-card-title">[[#{grafico.stockCategorias}]]</span>
+                                    <i class="fa-solid fa-layer-group im-card-icon"></i>
+                                </div>
+                                <div class="im-grafico-lienzo"><canvas id="graficoCategorias"></canvas></div>
+                            </div>
+                            <div class="im-grafico">
+                                <div class="im-grafico-head">
+                                    <span class="im-card-title">[[#{grafico.estadoStock}]]</span>
+                                    <i class="fa-solid fa-chart-pie im-card-icon"></i>
+                                </div>
+                                <div class="im-grafico-lienzo"><canvas id="graficoEstado"></canvas></div>
+                            </div>
+                            <div class="im-grafico im-grafico-ancho">
+                                <div class="im-grafico-head">
+                                    <span class="im-card-title">[[#{grafico.masVendidos}]]</span>
+                                    <i class="fa-solid fa-ranking-star im-card-icon"></i>
+                                </div>
+                                <div class="im-grafico-lienzo"><canvas id="graficoMasVendidos"></canvas></div>
+                            </div>
+                        </div>
+                    </section>
                 </main>
             </div>
         </div>
+        <link th:href="@{/css/graficos.css}" rel="stylesheet"/>
+        <script th:src="@{/js/chart.umd.min.js}"></script>
+        <script th:src="@{/js/estadisticas.js}"></script>
     </body>
 </html>
