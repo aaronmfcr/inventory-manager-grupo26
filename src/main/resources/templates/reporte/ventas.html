@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head(#{reporte.titulo})}"></head>
+    <body>
+        <div class="im-layout">
+            <aside th:replace="~{general/fragmentos :: sidebar}"></aside>
+            <div class="im-main">
+                <header th:replace="~{general/fragmentos :: topbar}"></header>
+                <main class="im-content">
+                    <div class="im-header-row">
+                        <h1 class="im-title">[[#{reporte.titulo}]]</h1>
+                        <a th:href="@{/reporte/inventario.csv}" class="btn-im btn-im-sm">
+                            <i class="fa-solid fa-file-csv"></i> [[#{reporte.descargarInventario}]]
+                        </a>
+                    </div>
+
+                    <!-- Filtro por rango de fechas -->
+                    <form th:action="@{/reporte}" method="GET" class="im-form-card im-reporte-filtro">
+                        <div>
+                            <label class="im-label" for="desde">[[#{reporte.desde}]]</label>
+                            <input type="date" id="desde" name="desde" class="form-control im-input" th:value="${desde}" required/>
+                        </div>
+                        <div>
+                            <label class="im-label" for="hasta">[[#{reporte.hasta}]]</label>
+                            <input type="date" id="hasta" name="hasta" class="form-control im-input" th:value="${hasta}" required/>
+                        </div>
+                        <button type="submit" class="btn-im btn-im-sm"><i class="fa-solid fa-filter"></i> [[#{reporte.filtrar}]]</button>
+                        <a th:href="@{/reporte/ventas.csv(desde=${desde},hasta=${hasta})}" class="btn btn-outline-dark im-reporte-csv">
+                            <i class="fa-solid fa-download"></i> [[#{reporte.descargarVentas}]]
+                        </a>
+                    </form>
+
+                    <!-- Totales del período -->
+                    <div class="im-reporte-totales">
+                        <div class="im-reporte-total">
+                            <span>[[#{reporte.ventas}]]</span>
+                            <strong>[[${totalVentas}]]</strong>
+                        </div>
+                        <div class="im-reporte-total">
+                            <span>[[#{reporte.unidades}]]</span>
+                            <strong>[[${totalUnidades}]]</strong>
+                        </div>
+                        <div class="im-reporte-total">
+                            <span>[[#{reporte.ingresos}]]</span>
+                            <strong th:insert="~{general/fragmentos :: colones(${totalIngresos})}"></strong>
+                        </div>
+                        <div class="im-reporte-total">
+                            <span>[[#{reporte.valorInventario}]]</span>
+                            <strong th:insert="~{general/fragmentos :: colones(${valorInventario})}"></strong>
+                        </div>
+                    </div>
+
+                    <!-- Productos vendidos en el período -->
+                    <h2 class="im-graficos-titulo mt-5">[[#{reporte.porProducto}]]</h2>
+                    <div class="im-table-card">
+                        <table class="im-table" th:if="${!productosVendidos.empty}">
+                            <thead>
+                                <tr>
+                                    <th>[[#{venta.producto}]]</th>
+                                    <th class="centro">[[#{reporte.unidades}]]</th>
+                                    <th class="centro">[[#{reporte.ingresos}]]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="pv : ${productosVendidos}">
+                                    <td>[[${pv.producto}]]</td>
+                                    <td class="centro">[[${pv.unidades}]]</td>
+                                    <td class="centro" th:insert="~{general/fragmentos :: colones(${pv.ingresos})}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="im-table-vacia" th:if="${productosVendidos.empty}">[[#{reporte.sinVentas}]]</div>
+                    </div>
+
+                    <!-- Detalle de ventas -->
+                    <h2 class="im-graficos-titulo mt-5">[[#{reporte.detalle}]]</h2>
+                    <div class="im-table-card">
+                        <table class="im-table" th:if="${!ventas.empty}">
+                            <thead>
+                                <tr>
+                                    <th>[[#{venta.fecha}]]</th>
+                                    <th>[[#{venta.producto}]]</th>
+                                    <th class="centro">[[#{venta.cantidad}]]</th>
+                                    <th class="centro">[[#{venta.precioUnitario}]]</th>
+                                    <th class="centro">[[#{venta.total}]]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="v : ${ventas}">
+                                    <td class="text-nowrap"><i class="fa-regular fa-calendar me-2"></i>[[${#temporals.format(v.fecha, 'dd/MM/yyyy')}]]</td>
+                                    <td>[[${v.producto.nombre}]]</td>
+                                    <td class="centro">[[${v.cantidad}]]</td>
+                                    <td class="centro" th:insert="~{general/fragmentos :: colones(${v.precioUnitario})}"></td>
+                                    <td class="centro" th:insert="~{general/fragmentos :: colones(${v.total})}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="im-table-vacia" th:if="${ventas.empty}">[[#{reporte.sinVentas}]]</div>
+                    </div>
+                </main>
+            </div>
+        </div>
+        <link th:href="@{/css/graficos.css}" rel="stylesheet"/>
+    </body>
+</html>

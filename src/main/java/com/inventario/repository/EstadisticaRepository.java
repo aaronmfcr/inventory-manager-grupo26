@@ -41,6 +41,16 @@ public interface EstadisticaRepository extends Repository<Venta, Integer> {
             + "GROUP BY v.producto.idProducto, v.producto.nombre ORDER BY SUM(v.cantidad) DESC")
     List<Object[]> productosMasVendidos();
 
+    /* Reportes: ventas dentro de un rango de fechas */
+    @Query("SELECT v FROM Venta v WHERE v.fecha >= :desde AND v.fecha < :hasta ORDER BY v.fecha DESC")
+    List<Venta> ventasEntre(@Param("desde") LocalDateTime desde, @Param("hasta") LocalDateTime hasta);
+
+    /* Reportes: productos más vendidos dentro de un rango de fechas */
+    @Query("SELECT v.producto.nombre, SUM(v.cantidad), SUM(v.total) FROM Venta v "
+            + "WHERE v.fecha >= :desde AND v.fecha < :hasta "
+            + "GROUP BY v.producto.idProducto, v.producto.nombre ORDER BY SUM(v.total) DESC")
+    List<Object[]> productosVendidosEntre(@Param("desde") LocalDateTime desde, @Param("hasta") LocalDateTime hasta);
+
     /* Valor del inventario: precio por existencias de todos los productos */
     @Query("SELECT COALESCE(SUM(p.precio * p.existencias), 0) FROM Producto p")
     BigDecimal valorInventario();

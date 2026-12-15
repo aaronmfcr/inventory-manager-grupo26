@@ -17,6 +17,9 @@ Curso **Desarrollo de Aplicaciones Web y Patrones** – Universidad Fidélitas �
 | MySQL 8 | Base de datos `inventario` (script en `bd/inventario.sql`) |
 | Internacionalización | `messages.properties` (español) y `messages_en.properties` (inglés) |
 | NetBeans + Maven + Git/GitHub | Desarrollo y control de versiones |
+| **API REST** (`@RestController`, JSON) | *Investigación:* estadísticas en `/api/estadisticas/*` |
+| **Chart.js 4** | *Investigación:* gráficos de la página de inicio, alimentados por la API REST |
+| Exportación CSV | Reportes de ventas e inventario que se abren en Excel |
 
 ## Historias de usuario implementadas
 
@@ -37,12 +40,31 @@ Curso **Desarrollo de Aplicaciones Web y Patrones** – Universidad Fidélitas �
 | HU13/HU15 | Soporte técnico por mensajes | Soporte / *Ayuda* |
 | HU14 | Cambio de idioma (español / inglés) | Selector *Español* de la barra superior |
 
-Pendiente para la entrega final: **HU11 – Administración de usuarios** (requiere seguridad / login, semana 9).
+La versión corregida de las historias de usuario (con criterios de aceptación) está en [`docs/historias-de-usuario.md`](docs/historias-de-usuario.md).
+
+## Investigación: API REST + gráficos
+
+Además de los temas del curso, el proyecto incorpora una **API REST** que devuelve estadísticas en formato JSON. La **página de inicio** la consume con `fetch()` y la dibuja con **Chart.js**.
+
+| Método | Endpoint | Devuelve |
+|---|---|---|
+| GET | `/api/estadisticas/resumen` | Total de productos, ventas, ingresos y valor del inventario |
+| GET | `/api/estadisticas/ventas-mensuales?meses=12` | Ingresos y unidades vendidas por mes |
+| GET | `/api/estadisticas/stock-categorias` | Stock y cantidad de productos por categoría |
+| GET | `/api/estadisticas/estado-stock` | Productos en stock, con stock bajo y sin stock |
+| GET | `/api/estadisticas/mas-vendidos?limite=5` | Productos más vendidos |
+
+## Reportes
+
+En **Página de inicio → Ver reportes** (`/reporte`):
+- Ventas filtradas por rango de fechas, con totales y ventas por producto.
+- Descarga en **CSV** (se abre en Excel) de las ventas del período y del inventario con su valor.
 
 ## Cómo ejecutar
 
 1. Abrir **MySQL Workbench**, abrir `bd/inventario.sql` y ejecutarlo completo (ícono del rayo).
    Crea la base `inventario`, el usuario `usuario_inventario` y datos de prueba.
+   Opcional: ejecutar también `bd/datos_estadisticas.sql` para tener ventas de varios meses en los gráficos.
 2. Abrir la carpeta del proyecto en **NetBeans** (File → Open Project).
 3. Clic derecho al proyecto → **Clean and Build** y luego **Run**.
 4. Abrir <http://localhost> en el navegador.
@@ -55,6 +77,7 @@ src/main/java/com/inventario
 ├── InventarioApplication.java
 ├── ProjectConfig.java            (idiomas)
 ├── domain/        Categoria, Producto, Venta, Pedido, Notificacion, MensajeSoporte, Configuracion
+├── dto/           Estadisticas (records que devuelve la API REST)
 ├── repository/    interfaces JpaRepository (consultas derivadas y JPQL)
 ├── service/       reglas de negocio (@Transactional)
 └── controller/    controladores MVC
@@ -63,4 +86,6 @@ src/main/resources
 ├── static/        css, js y tipografías del prototipo
 └── messages*.properties
 bd/inventario.sql  script de la base de datos
+bd/datos_estadisticas.sql  ventas de demostración para los gráficos (opcional)
+docs/              historias de usuario corregidas
 ```
