@@ -9,7 +9,10 @@
                 <header th:replace="~{general/fragmentos :: topbar}"></header>
                 <main class="im-content">
                     <div th:replace="~{general/fragmentos :: mensajes}"></div>
-                    <h1 class="im-title">[[#{menu.inicio}]]</h1>
+                    <div class="im-header-row mb-0">
+                        <h1 class="im-title">[[#{menu.inicio}]]</h1>
+                        <a th:href="@{/reporte}" class="btn-im btn-im-sm"><i class="fa-solid fa-file-lines"></i> [[#{reporte.ver}]]</a>
+                    </div>
 
                     <!-- Tarjetas resumen (Semana 7: tarjetas) -->
                     <div class="im-cards">
