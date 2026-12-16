@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head(#{usuario.titulo})}"></head>
+
+<body>
+<div class="im-layout">
+
+    <aside th:replace="~{general/fragmentos :: sidebar}"></aside>
+
+    <div class="im-main">
+
+        <header th:replace="~{general/fragmentos :: topbar}"></header>
+
+        <main class="im-content">
+
+            <div th:replace="~{general/fragmentos :: mensajes}"></div>
+
+            <div class="im-header-row">
+
+                <h1 class="im-title" th:text="#{usuario.titulo}"></h1>
+
+                <button class="btn-im" type="button"
+                        data-bs-toggle="modal"
+                        data-bs-target="#nuevoUsuario">
+                    <i class="fa-solid fa-plus"></i>
+                    [[#{usuario.nuevo}]]
+                </button>
+
+            </div>
+
+            <div class="im-table-card sombra">
+
+                <table class="im-table">
+
+                    <thead>
+                        <tr>
+                            <th>[[#{usuario.nombre}]]</th>
+                            <th>[[#{usuario.username}]]</th>
+                            <th>[[#{usuario.correo}]]</th>
+                            <th>[[#{usuario.rol}]]</th>
+                            <th>[[#{usuario.estado}]]</th>
+                            <th>[[#{producto.acciones}]]</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="u : ${usuarios}">
+
+                            <td th:text="${u.nombre}"></td>
+                            <td th:text="${u.username}"></td>
+                            <td th:text="${u.correo}"></td>
+                            <td th:text="#{${'rol.' + u.rol.nombre}}"></td>
+
+                            <td>
+                                <span class="im-estado"
+                                      th:classappend="${u.activo} ? 'EN_STOCK' : 'SIN_STOCK'"
+                                      th:text="${u.activo} ? #{usuario.activo} : #{usuario.inactivo}">
+                                </span>
+                            </td>
+
+                            <td class="text-nowrap">
+
+                                <a class="im-accion"
+                                   th:href="@{/usuario/modificar/{id}(id=${u.idUsuario})}"
+                                   th:title="#{accion.editar}">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </a>
+
+                                <form th:action="@{/usuario/estado}"
+                                      method="POST" class="d-inline">
+
+                                    <input type="hidden" name="idUsuario"
+                                           th:value="${u.idUsuario}"/>
+
+                                    <button type="submit" class="im-accion"
+                                            th:title="${u.activo} ? #{usuario.desactivar} : #{usuario.activar}">
+                                        <i class="fa-solid"
+                                           th:classappend="${u.activo} ? 'fa-user-slash' : 'fa-user-check'">
+                                        </i>
+                                    </button>
+
+                                </form>
+
+                                <button type="button"
+                                        class="im-accion eliminar"
+                                        th:title="#{accion.eliminar}"
+                                        data-bs-toggle="modal"
+                                        th:attr="data-bs-target=|#eliminarUsuario${u.idUsuario}|">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Modal para crear usuario -->
+
+            <div id="nuevoUsuario" class="modal fade im-modal"
+                 tabindex="-1" aria-hidden="true">
+
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">[[#{usuario.nuevo}]]</h5>
+                            <button type="button" class="btn-close"
+                                    data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <form th:action="@{/usuario/guardar}" method="POST">
+
+                            <div class="modal-body">
+
+                                <div class="mb-3">
+                                    <label class="im-label">[[#{usuario.nombre}]]</label>
+                                    <input class="form-control im-input"
+                                           name="nombre" maxlength="80" required/>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="im-label">[[#{usuario.username}]]</label>
+                                    <input class="form-control im-input"
+                                           name="username" maxlength="30" required/>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="im-label">[[#{usuario.correo}]]</label>
+                                    <input type="email" class="form-control im-input"
+                                           name="correo" maxlength="100" required/>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="im-label">[[#{usuario.rol}]]</label>
+
+                                    <select name="rol.idRol"
+                                            class="form-select im-input" required>
+
+                                        <option th:each="r : ${roles}"
+                                                th:value="${r.idRol}"
+                                                th:text="#{${'rol.' + r.nombre}}"
+                                                th:selected="${r.nombre == 'ENCARGADO'}">
+                                        </option>
+
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="im-label">[[#{usuario.password}]]</label>
+
+                                    <input type="password" name="passwordNueva"
+                                           class="form-control im-input"
+                                           maxlength="72"
+                                           autocomplete="new-password" required/>
+                                </div>
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button" class="btn btn-outline-secondary"
+                                        data-bs-dismiss="modal">
+                                    [[#{accion.cancelar}]]
+                                </button>
+
+                                <button type="submit" class="btn-im btn-im-sm">
+                                    [[#{accion.guardar}]]
+                                </button>
+
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modales de confirmación de eliminación -->
+
+            <div th:each="u : ${usuarios}">
+
+                <div class="modal fade im-modal"
+                     th:id="|eliminarUsuario${u.idUsuario}|"
+                     tabindex="-1" aria-hidden="true">
+
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+                                <h5 class="modal-title text-danger">
+                                    [[#{accion.eliminar}]]
+                                </h5>
+
+                                <button type="button" class="btn-close"
+                                        data-bs-dismiss="modal"></button>
+                            </div>
+
+                            <form th:action="@{/usuario/eliminar}" method="POST">
+
+                                <div class="modal-body">
+                                    <p>[[#{mensaje.confirmar}]]</p>
+                                    <strong th:text="${u.nombre}"></strong>
+
+                                    <input type="hidden" name="idUsuario"
+                                           th:value="${u.idUsuario}"/>
+                                </div>
+
+                                <div class="modal-footer">
+
+                                    <button type="button" class="btn btn-outline-secondary"
+                                            data-bs-dismiss="modal">
+                                        [[#{accion.cancelar}]]
+                                    </button>
+
+                                    <button type="submit" class="btn btn-danger">
+                                        [[#{accion.eliminar}]]
+                                    </button>
+
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+</body>
+</html>

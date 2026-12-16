@@ -38,6 +38,14 @@
                 <li th:classappend="${#strings.startsWith(urlActual, '/pedido')} ? 'activo'">
                     <a th:href="@{/pedido/listado}">[[#{menu.pedidos}]]</a>
                 </li>
+                <li sec:authorize="hasRole('ADMIN')"
+                    th:classappend="${#strings.startsWith(urlActual, '/usuario')} ? 'activo'">
+
+                    <a th:href="@{/usuario/listado}">
+                        [[#{menu.usuarios}]]
+                    </a>
+
+                </li>
             </ul>
             <hr class="im-divider"/>
             <ul class="im-nav mt-0">
