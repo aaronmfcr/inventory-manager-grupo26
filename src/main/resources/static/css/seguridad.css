@@ -1,0 +1,65 @@
+.im-auth-body {
+    background-color: #F5F6FA;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+}
+
+.im-auth-layout {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    padding: 30px;
+}
+
+.im-auth-brand {
+    color: #25B6D2;
+    font-family: 'Nunito', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.im-auth-card {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.im-auth-sub {
+    color: #979797;
+    margin-bottom: 25px;
+}
+
+.im-auth-links,
+.im-auth-languages {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.im-auth-links a,
+.im-auth-languages a {
+    color: #25B6D2;
+    text-decoration: none;
+}
+
+.im-auth-links a:hover,
+.im-auth-languages a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .im-auth-layout {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .im-auth-brand {
+        font-size: 36px;
+    }
+}
