@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head(#{usuario.modificar})}"></head>
+
+<body>
+<div class="im-layout">
+
+    <aside th:replace="~{general/fragmentos :: sidebar}"></aside>
+
+    <div class="im-main">
+
+        <header th:replace="~{general/fragmentos :: topbar}"></header>
+
+        <main class="im-content">
+
+            <h1 class="im-title">[[#{usuario.modificar}]]</h1>
+
+            <div th:replace="~{general/fragmentos :: mensajes}"></div>
+
+            <div class="im-form-card">
+
+                <form th:action="@{/usuario/guardar}" method="POST">
+
+                    <input type="hidden" name="idUsuario"
+                           th:value="${usuario.idUsuario}"/>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label class="im-label">[[#{usuario.nombre}]]</label>
+
+                            <input class="form-control im-input"
+                                   name="nombre" maxlength="80"
+                                   th:value="${usuario.nombre}" required/>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="im-label">[[#{usuario.username}]]</label>
+
+                            <input class="form-control im-input"
+                                   name="username" maxlength="30"
+                                   th:value="${usuario.username}" required/>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="im-label">[[#{usuario.correo}]]</label>
+
+                            <input type="email" class="form-control im-input"
+                                   name="correo" maxlength="100"
+                                   th:value="${usuario.correo}" required/>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="im-label">[[#{usuario.rol}]]</label>
+
+                            <select name="rol.idRol"
+                                    class="form-select im-input" required>
+
+                                <option th:each="r : ${roles}"
+                                        th:value="${r.idRol}"
+                                        th:text="#{${'rol.' + r.nombre}}"
+                                        th:selected="${r.idRol == usuario.rol.idRol}">
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="im-label">[[#{usuario.password}]]</label>
+
+                            <input type="password" name="passwordNueva"
+                                   class="form-control im-input"
+                                   maxlength="72"
+                                   autocomplete="new-password"/>
+
+                            <small class="text-muted">
+                                [[#{usuario.passwordAyuda}]]
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <a th:href="@{/usuario/listado}"
+                           class="btn btn-outline-secondary">
+                            [[#{accion.regresar}]]
+                        </a>
+
+                        <button type="submit" class="btn-im btn-im-sm">
+                            [[#{accion.guardar}]]
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </main>
+    </div>
+</div>
+</body>
+</html>

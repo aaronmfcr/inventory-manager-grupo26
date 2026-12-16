@@ -1,79 +1,82 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{general/fragmentos :: head(#{login.titulo})}"></head>
+    <head th:replace="~{general/fragmentos :: head(#{login.titulo})}"></head>
 
-<body class="im-auth-body">
+    <body class="im-auth-body">
 
-    <link th:href="@{/css/seguridad.css}" rel="stylesheet"/>
+        <link th:href="@{/css/seguridad.css}" rel="stylesheet"/>
 
-    <div class="im-auth-layout">
+        <div class="im-auth-layout">
 
-        <div class="im-auth-brand">
-            Inventory Manager
-        </div>
-
-        <div class="im-form-card im-auth-card">
-
-            <h1 class="im-title" th:text="#{login.titulo}"></h1>
-
-            <p class="im-auth-sub" th:text="#{login.sub}"></p>
-
-            <div th:if="${param.error}"
-                 class="alert alert-danger"
-                 th:text="#{login.error}">
+            <div class="im-auth-brand">
+                Inventory Manager
             </div>
 
-            <div th:if="${param.logout}"
-                 class="alert alert-success"
-                 th:text="#{login.salio}">
-            </div>
+            <div class="im-form-card im-auth-card">
 
-            <form th:action="@{/login}" method="POST">
+                <h1 class="im-title" th:text="#{login.titulo}"></h1>
 
-                <div class="mb-3">
-                    <label for="username" class="im-label"
-                           th:text="#{login.usuario}"></label>
+                <p class="im-auth-sub" th:text="#{login.sub}"></p>
 
-                    <input type="text" id="username"
-                           name="username"
-                           class="form-control im-input"
-                           autocomplete="username"
-                           required autofocus/>
+                <div th:if="${param.error}"
+                     class="alert alert-danger"
+                     th:text="#{login.error}">
                 </div>
 
-                <div class="mb-3">
-                    <label for="password" class="im-label"
-                           th:text="#{login.password}"></label>
+                <div th:if="${param.logout}"
+                     class="alert alert-success"
+                     th:text="#{login.salio}">
+                </div>
+                <div th:if="${param.registrado}"
+                     class="alert alert-success"
+                     th:text="#{registro.ok}">
+                </div>
+                <form th:action="@{/login}" method="POST">
 
-                    <input type="password" id="password"
-                           name="password"
-                           class="form-control im-input"
-                           autocomplete="current-password"
-                           required/>
+                    <div class="mb-3">
+                        <label for="username" class="im-label"
+                               th:text="#{login.usuario}"></label>
+
+                        <input type="text" id="username"
+                               name="username"
+                               class="form-control im-input"
+                               autocomplete="username"
+                               required autofocus/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="im-label"
+                               th:text="#{login.password}"></label>
+
+                        <input type="password" id="password"
+                               name="password"
+                               class="form-control im-input"
+                               autocomplete="current-password"
+                               required/>
+                    </div>
+
+                    <button type="submit"
+                            class="btn-im btn-im-block"
+                            th:text="#{login.entrar}">
+                    </button>
+
+                </form>
+
+                <div class="im-auth-links">
+                    <a th:href="@{/registro}"
+                       th:text="#{login.registrarse}"></a>
                 </div>
 
-                <button type="submit"
-                        class="btn-im btn-im-block"
-                        th:text="#{login.entrar}">
-                </button>
+                <div class="im-auth-languages">
+                    <a th:href="@{/login(lang='es')}">Español</a>
+                    |
+                    <a th:href="@{/login(lang='en')}">English</a>
+                </div>
 
-            </form>
-
-            <div class="im-auth-links">
-                <a th:href="@{/registro}"
-                   th:text="#{login.registrarse}"></a>
-            </div>
-
-            <div class="im-auth-languages">
-                <a th:href="@{/login(lang='es')}">Español</a>
-                |
-                <a th:href="@{/login(lang='en')}">English</a>
             </div>
 
         </div>
 
-    </div>
-
-</body>
+    </body>
 </html>

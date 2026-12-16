@@ -13,5 +13,11 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 
     boolean existsByCorreoIgnoreCase(String correo);
 
+    boolean existsByUsernameIgnoreCaseAndIdUsuarioNot(
+            String username, Integer idUsuario);
+
+    boolean existsByCorreoIgnoreCaseAndIdUsuarioNot(
+            String correo, Integer idUsuario);
+
     List<Usuario> findAllByOrderByNombreAsc();
 }
