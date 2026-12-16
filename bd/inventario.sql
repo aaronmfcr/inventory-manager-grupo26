@@ -143,3 +143,49 @@ INSERT INTO notificacion (tipo, referencia, cantidad, fecha, leida) VALUES
 
 INSERT INTO configuracion (nombre_negocio, email, telefono, direccion) VALUES
 ('Inventory Manager', 'contacto@inventorymanager.cr', '2222-2222', 'San José, Costa Rica');
+
+
+/* HU11: roles, usuarios y rutas protegidas (seguridad con tablas de BD) */
+create table rol (
+  id_rol INT NOT NULL AUTO_INCREMENT,
+  nombre VARCHAR(20) NOT NULL,
+  PRIMARY KEY (id_rol),
+  unique (nombre))
+ENGINE = InnoDB DEFAULT CHARACTER SET = utf8mb4;
+
+create table usuario (
+  id_usuario INT NOT NULL AUTO_INCREMENT,
+  id_rol INT NOT NULL,
+  username VARCHAR(30) NOT NULL,
+  password VARCHAR(100) NOT NULL,
+  nombre VARCHAR(80) NOT NULL,
+  correo VARCHAR(100) NOT NULL,
+  activo boolean default true,
+  fecha_creacion datetime NOT NULL,
+  PRIMARY KEY (id_usuario),
+  unique (username),
+  unique (correo),
+  foreign key fk_usuario_rol (id_rol) references rol(id_rol))
+ENGINE = InnoDB DEFAULT CHARACTER SET = utf8mb4;
+
+/* Rutas que exigen un rol específico; el resto solo exige estar autenticado */
+create table ruta (
+  id_ruta INT NOT NULL AUTO_INCREMENT,
+  patron VARCHAR(100) NOT NULL,
+  id_rol INT NOT NULL,
+  PRIMARY KEY (id_ruta),
+  foreign key fk_ruta_rol (id_rol) references rol(id_rol))
+ENGINE = InnoDB DEFAULT CHARACTER SET = utf8mb4;
+
+INSERT INTO rol (nombre) VALUES ('ADMIN'), ('ENCARGADO');
+
+/* Contraseñas (BCrypt): admin = Admin123*   encargado = Encargado123* */
+INSERT INTO usuario (id_rol, username, password, nombre, correo, activo, fecha_creacion) VALUES
+(1, 'admin', '$2a$10$XPzPuT6SiDSKRxdV9rCEyOudtKF0SwC4M.6BNsfoX7mF2gZubR1dy', 'Administrador del sistema', 'admin@inventorymanager.cr', true, NOW()),
+(2, 'encargado', '$2a$10$jJLSvHVDozYHlGS3MOed9.ziB8bhAIbk2uosYT28n9eb9dJMLXQyO', 'Encargado de inventario', 'encargado@inventorymanager.cr', true, NOW());
+
+INSERT INTO ruta (patron, id_rol) VALUES
+('/usuario/**', 1),
+('/configuracion/**', 1),
+('/producto/eliminar', 1),
+('/categoria/eliminar', 1);
