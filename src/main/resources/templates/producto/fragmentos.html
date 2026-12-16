@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
+<html xmlns:sec="http://www.thymeleaf.org/extras/spring-security" xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
     <body>
         <!-- Fragmento: tabla de productos (se usa en el listado y en la búsqueda) -->
@@ -37,10 +37,11 @@
                             <a th:href="@{/producto/modificar/{id}(id=${p.idProducto})}" class="im-accion" th:title="#{accion.editar}">
                                 <i class="fa-solid fa-pencil"></i>
                             </a>
-                            <button type="button" class="im-accion eliminar" th:title="#{accion.eliminar}"
+                            <button type="button" class="im-accion eliminar" th:title="#{accion.eliminar}" sec:authorize="hasRole('ADMIN')"
                                     data-bs-toggle="modal" data-bs-target="#confirmarEliminar"
                                     th:onclick="|confirmarEliminar(${p.idProducto})|">
                                 <i class="fa-solid fa-trash-can"></i>
+                                
                             </button>
                         </td>
                     </tr>
@@ -176,7 +177,7 @@
                                 <span class="im-alerta-texto">[[${c.descripcion}]]
                                     <span class="badge rounded-pill text-bg-light ms-2">[[${#lists.size(c.productos)}]]</span>
                                 </span>
-                                <form th:action="@{/categoria/eliminar}" method="POST" class="m-0">
+                                <form th:action="@{/categoria/eliminar}" method="POST" class="m-0" sec:authorize="hasRole('ADMIN')">
                                     <input type="hidden" name="idCategoria" th:value="${c.idCategoria}"/>
                                     <button type="submit" class="im-accion eliminar" th:title="#{accion.eliminar}">
                                         <i class="fa-solid fa-trash-can"></i>

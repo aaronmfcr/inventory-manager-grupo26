@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
+<html xmlns:sec="http://www.thymeleaf.org/extras/spring-security" xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
     <!-- =====================================================
          Fragmentos generales de la plantilla (Semana 2 y 3)
@@ -47,7 +47,7 @@
             </ul>
             <hr class="im-divider"/>
             <ul class="im-nav mt-0">
-                <li th:classappend="${#strings.startsWith(urlActual, '/configuracion') or #strings.startsWith(urlActual, '/idioma')} ? 'activo'">
+                <li sec:authorize="hasRole('ADMIN')" th:classappend="${#strings.startsWith(urlActual, '/configuracion') or #strings.startsWith(urlActual, '/idioma')} ? 'activo'">
                     <a th:href="@{/configuracion}">[[#{menu.configuracion}]]</a>
                 </li>
             </ul>
@@ -75,7 +75,15 @@
                         <li><a class="dropdown-item" th:href="@{/idioma}">[[#{idioma.titulo}]]</a></li>
                     </ul>
                 </div>
-                <a th:href="@{/configuracion}" class="im-gear" th:title="#{menu.configuracion}"><i class="fas fa-gear"></i></a>
+                <a th:href="@{/configuracion}" class="im-gear" sec:authorize="hasRole('ADMIN')" th:title="#{menu.configuracion}"><i class="fas fa-gear"></i></a>
+                <span sec:authentication="name"></span>
+
+                <form th:action="@{/logout}" method="POST" class="d-inline">
+                    <button type="submit" class="im-accion"
+                            th:title="#{login.salir}">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </form>
                 <a th:href="@{/soporte}" class="im-ayuda">[[#{topbar.ayuda}]]</a>
             </div>
         </header>
